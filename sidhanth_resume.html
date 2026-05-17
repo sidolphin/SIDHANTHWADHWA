@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidhanth Wadhwa — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #22222e;
+    --accent: #5b6fff;
+    --accent2: #ff6b6b;
+    --green: #3dffa0;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(91,111,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,111,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-blob-1 {
+    width: 500px; height: 500px;
+    background: rgba(91,111,255,0.12);
+    top: -100px; right: -100px;
+  }
+  .glow-blob-2 {
+    width: 400px; height: 400px;
+    background: rgba(61,255,160,0.07);
+    bottom: 10%; left: -150px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: 18px 24px;
+  }
+  .nav-inner {
+    background: rgba(17,17,24,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 28px;
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 160px 0 100px;
+    text-align: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green);
+    background: rgba(61,255,160,0.08);
+    border: 1px solid rgba(61,255,160,0.2);
+    border-radius: 100px;
+    padding: 6px 18px;
+    margin-bottom: 28px;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 9vw, 88px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero h1 .name-accent {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+
+  .hero-contacts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+  .contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-chip:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .contact-chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* DIVIDER */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 0;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible { opacity: 1; transform: translateY(0); }
+
+  /* EDUCATION CARD */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), #a78bfa);
+    border-radius: 4px 0 0 4px;
+  }
+  .edu-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .edu-degree { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .edu-badge {
+    background: rgba(61,255,160,0.1);
+    border: 1px solid rgba(61,255,160,0.25);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* PROJECT CARDS */
+  .projects-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(91,111,255,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-card:hover::after { opacity: 1; }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .project-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .project-title { font-size: 20px; font-weight: 700; }
+  .project-type {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(91,111,255,0.1);
+    border: 1px solid rgba(91,111,255,0.2);
+    border-radius: 100px;
+    padding: 4px 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .project-desc {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .project-desc li {
+    list-style: none;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .project-desc li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  /* CERTS */
+  .certs-list {
+    display: grid;
+    gap: 12px;
+  }
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.2s;
+  }
+  .cert-item:hover { border-color: rgba(91,111,255,0.4); }
+  .cert-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .cert-type {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 0 40px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 120px 0 60px; }
+    .edu-card { flex-direction: column; }
+    nav a { font-size: 11px; }
+    .nav-inner { gap: 20px; padding: 10px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-blob glow-blob-1"></div>
+<div class="glow-blob glow-blob-2"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certs</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="hero-tag">// available for internships</div>
+    <h1>
+      Hey, I'm
+      <span class="name-accent">Sidhanth Wadhwa</span>
+    </h1>
+    <p class="hero-sub">B.Tech CSE · RV University · Builder · First Year</p>
+    <div class="hero-contacts">
+      <a class="contact-chip" href="mailto:wadhwasidhanth17@icloud.com">
+        <span class="dot"></span>
+        wadhwasidhanth17@icloud.com
+      </a>
+      <a class="contact-chip" href="tel:7899736959">
+        <span class="dot"></span>
+        7899736959
+      </a>
+      <span class="contact-chip">
+        <span class="dot"></span>
+        Bangalore, India
+      </span>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label">Education</div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-title">RV University</div>
+        <div class="edu-degree">B.Tech · Computer Science Engineering · First Year · 2024–2028</div>
+      </div>
+      <div class="edu-badge">CGPA 8.17</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="project-icon">🔥</span>
+        <div class="project-header">
+          <div class="project-title">Fire Alert Robot</div>
+          <span class="project-type">Hardware · Embedded</span>
+        </div>
+        <ul class="project-desc">
+          <li>Built an autonomous robot that detects fire and heat using flame sensors in real time</li>
+          <li>Programmed alert and response logic to trigger alarms and initiate firefighting actions automatically</li>
+          <li>Integrated hardware and software using embedded systems and microcontroller programming</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <span class="project-icon">🏏</span>
+        <div class="project-header">
+          <div class="project-title">IPL Catalogue — MySQL Application</div>
+          <span class="project-type">Database · Backend</span>
+        </div>
+        <ul class="project-desc">
+          <li>Developed a database-driven catalogue for IPL data as an end-semester academic project</li>
+          <li>Designed relational schemas in MySQL to store and query player, team, and match records</li>
+          <li>Built an interactive interface to fetch and display data dynamically from the MySQL backend</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Schema Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Hardware</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Embedded Systems</span>
+          <span class="skill-tag">Microcontrollers</span>
+          <span class="skill-tag">Circuit Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C (basics)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Teamwork</span>
+          <span class="skill-tag">Project Execution</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="section-label">Certifications</div>
+    <div class="certs-list">
+      <div class="cert-item">
+        <div class="cert-icon">🚁</div>
+        <div>
+          <div class="cert-name">Drone Technology</div>
+          <div class="cert-type">Certificate of Completion</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">📊</div>
+        <div>
+          <div class="cert-name">Data Science Fundamentals</div>
+          <div class="cert-type">Certificate of Completion</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Built with 🤍 · Sidhanth Wadhwa · Bangalore · 2025
+</footer>
+
+<script>
+  // Intersection observer for fade-in
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
